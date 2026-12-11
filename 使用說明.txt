@@ -1,0 +1,19 @@
+熱血棒球 LIVE — 可安裝的離線版
+
+這個資料夾就是一個網站。把整個資料夾放到任何一個 https 網站空間
+（例如 Netlify、GitHub Pages、Cloudflare Pages），用手機或平板打開網址一次，
+遊戲就會存到裝置上；之後沒有網路也能玩。
+
+加到主畫面：
+  iPad / iPhone（Safari）：分享按鈕 → 加入主畫面
+  Android（Chrome）：右上角選單 → 安裝應用程式（或「加到主畫面」）
+  電腦（Chrome / Edge）：網址列右邊的「安裝」圖示
+
+檔案：
+  index.html            遊戲本體
+  sw.js                 讓遊戲離線可玩的程式（更新遊戲時把裡面的 VER 版本號改掉）
+  manifest.webmanifest  App 名稱、圖示等設定
+  *.png                 App 圖示
+
+注意：直接在電腦上雙擊這個資料夾裡的 index.html 也能玩，
+但「加到主畫面、離線可玩」需要從 https 網址打開才會生效。
