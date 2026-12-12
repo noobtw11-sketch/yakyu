@@ -393,7 +393,7 @@ body.side #ctrl{height:var(--ch,var(--sh))}
 </div>
 
 <div id="title" class="overlay">
-  <div class="verTag" id="verTag">版本 1.1・2026-12-12</div>
+  <div class="verTag" id="verTag">版本 1.2・2026-12-12</div>
   <div class="card">
     <div class="logo"><h1>熱血棒球</h1><span class="tag">3D LIVE</span></div>
     <p class="sub">3D 球場的投打對決，配上一球一球的即時實況。每位球員的巧打、力量、彈道、跑速、守備都不一樣，還有藍色、紅色、金色的特殊能力；比賽中可以派代打、代跑，也可以從牛棚換投手。六隊各有自己的主場球場和主場／客場球衣。隊伍、球場與球員全是原創的虛構角色。</p>
@@ -3643,7 +3643,7 @@ function hideBrkIcon(){$('brkIcon').classList.remove('show');}
 
 /* ---------- 選單 ---------- */
 const IS_TOUCH=(()=>{try{return matchMedia('(pointer:coarse)').matches;}catch(e){return false;}})();   // 手機、平板：預設「自動對準」
-const GAME_VERSION='1.1',GAME_DATE='2026-12-12';   // 遊戲版本（開始畫面右上角）
+const GAME_VERSION='1.2',GAME_DATE='2026-12-12';   // 遊戲版本（開始畫面右上角）
 const cfg={my:0,opp:1,inn:3,first:'bat',ctl:'both',diff:'normal',ring:'on',mgr:'manual',run:'auto',swing:IS_TOUCH?'auto':'manual',ui:'auto',voice:'on',intro:'full',fx:'full'};
 try{Object.assign(cfg,JSON.parse(localStorage.getItem('yakyu-cfg')||'{}'));}catch(e){}
 if(cfg.my===cfg.opp)cfg.opp=(cfg.my+1)%6;
@@ -4897,10 +4897,10 @@ Object.assign(PA_TAG,{sac_bunt:['犧短','o'],sh:['犧短','o'],bunt_out:['短�
 /* ================= v13：每個球員長得不一樣、每隊一位洋將 ================= */
 // 本土球員：膚色（含原住民球員常見的深一點膚色）、髮色（大多黑髮，少數染髮）
 const SKIN_TW=['#f6c6a0','#f2be95','#ecb68b','#f8d0ac','#e6ab80','#f0c29c','#dca073','#d39467','#c98c5f','#f4c7a6','#e0a679'];
-const HAIR_TW=['#15110e','#1b1511','#211813','#15110e','#2a1d15','#1b1511','#3b2619','#15110e','#1b1511','#211813','#15110e','#5b3a22','#1b1511','#15110e','#2a1d15','#211813','#15110e','#1b1511','#8c5a2c','#15110e','#211813','#1b1511','#2a1d15','#15110e','#1b1511','#15110e','#211813','#3b2619','#15110e','#b88a4a','#1b1511'];
-const HAIR_ST=['short','side','short','buzz','short','long','short','side','short','short','curly','short','buzz','side','short','short'];
+const HAIR_TW=['#15110e','#1b1511','#211813','#15110e','#2a1d15','#1b1511','#3b2619','#15110e','#1b1511','#211813','#15110e','#2a1d15'];   // 黑髮、深棕髮，不染髮
+const HAIR_ST=['short','side','short','buzz','short','short','side','short','buzz','short'];   // 一般短髮為主，不要怪髮型
 const EYE_ST=['oval','dot','narrow','big','sharp','droop','oval','sharp'];
-const TOP_ST=['crew','part','crew','slick','crew','part','crew','spiky','crew','part','crew','slick','crew','part','pomp','crew','part','crew','messy','crew','part','crew','bowl','slick'];
+const TOP_ST=['crew','part','crew','crew','part','crew','crew','part','crew','crew','part','crew'];   // 大頭照的髮型：短髮／旁分
 const EXPR_ST=['smile','grin','serious','happy','smile','grin','smile','serious','happy','smile','wink','grin'];
 const BEARD_TW=['none','none','stubble','none','none','none','mus','none','stubble','none','goatee','none','none','none','soul','none'];
 const mixHex=(a,b,k)=>{const x=hex3(a),y=hex3(b),h=v=>('0'+Math.round(clamp(v,0,1)*255).toString(16)).slice(-2);return '#'+h(lerp(x[0],y[0],k))+h(lerp(x[1],y[1],k))+h(lerp(x[2],y[2],k));};
@@ -4909,9 +4909,9 @@ const mixHex=(a,b,k)=>{const x=hex3(a),y=hex3(b),h=v=>('0'+Math.round(clamp(v,0,
 // slot：lu＝先發打線第 k 棒（0 起算）、sp＝先發投手、pen＝牛棚（role：cl 終結者、su 布局、mr 中繼）
 const FOREIGN=[
   {team:0,slot:'lu',k:4,name:'米勒',en:'MILLER',nat:'美國',look:{top:'crew',expr:'grin',brow:[1.15,1.3,0.1],skin:'#f7d2c0',hair:'#c98f45',hs:'short',beard:'full',bc:'#b06f30',eye:'oval',eyeCol:'#2c5f8f',nose:1.4,gx:1.2,ht:1.1,blush:1,ear:1.1}},
-  {team:1,slot:'pen',role:'cl',name:'賈西亞',en:'GARCIA',nat:'委內瑞拉',look:{top:'curly',expr:'smile',brow:[1.1,1.5,0.25],skin:'#c98d5f',hair:'#15110e',hs:'curly',beard:'goatee+mus',bc:'#15110e',eye:'sharp',nose:1.3,gx:1.02,ht:1.1,blush:0}},
-  {team:2,slot:'lu',k:0,name:'羅培茲',en:'LOPEZ',nat:'多明尼加',look:{top:'dread',expr:'grin',brow:[1,1.3,0],skin:'#6e4530',hair:'#100c0a',hs:'dread',beard:'stubble',bc:'#100c0a',eye:'big',nose:1.35,gx:1.16,ht:1.08,eb:1,blush:0}},
-  {team:4,slot:'lu',k:5,name:'桑契斯',en:'SANCHEZ',nat:'波多黎各',look:{top:'slick',expr:'serious',brow:[1.25,1.6,0.3],skin:'#b47a52',hair:'#15110e',hs:'side',beard:'full',bc:'#15110e',eye:'oval',nose:1.35,gx:1.22,ht:1.04,blush:0}},
+  {team:1,slot:'pen',role:'cl',name:'賈西亞',en:'GARCIA',nat:'委內瑞拉',look:{top:'crew',expr:'smile',brow:[1.1,1.5,0.25],skin:'#c98d5f',hair:'#15110e',hs:'short',beard:'goatee+mus',bc:'#15110e',eye:'sharp',nose:1.3,gx:1.02,ht:1.1,blush:0}},
+  {team:2,slot:'lu',k:0,name:'羅培茲',en:'LOPEZ',nat:'多明尼加',look:{top:'buzz',expr:'grin',brow:[1,1.3,0],skin:'#6e4530',hair:'#100c0a',hs:'buzz',beard:'stubble',bc:'#100c0a',eye:'big',nose:1.35,gx:1.16,ht:1.08,eb:1,blush:0}},
+  {team:4,slot:'lu',k:5,name:'桑契斯',en:'SANCHEZ',nat:'波多黎各',look:{top:'crew',expr:'serious',brow:[1.25,1.6,0.3],skin:'#b47a52',hair:'#15110e',hs:'side',beard:'full',bc:'#15110e',eye:'oval',nose:1.35,gx:1.22,ht:1.04,blush:0}},
   {team:5,slot:'pen',role:'cl',name:'中島拓也',en:'NAKAJIMA',nat:'日本',look:{skin:'#f3c7a2',hair:'#15110e',hs:'buzz',top:'buzz',beard:'none',eye:'narrow',expr:'serious',gx:1.04,ht:1.08}},
   {team:3,slot:'pen',role:'mr',name:'小林健太',en:'KOBAYASHI',nat:'日本',look:{skin:'#f6cba8',hair:'#211813',hs:'side',top:'slick',beard:'none',eye:'oval',expr:'smile',gx:0.96,ht:1.05}}
 ];
@@ -4939,7 +4939,7 @@ function appOf(p){
   const A={skin:pk(SKIN_TW,3),hair:pk(HAIR_TW,5),hs:pk(HAIR_ST,7),eye:pk(EYE_ST,3),eyeCol:'#2a1c16',
     gap:0.078+r()*0.022,ez:-0.014+r()*0.026,beard:pk(BEARD_TW,5),nose:r()<0.3?1.15+r()*0.15:1,ear:0.9+r()*0.25,eb:r()<0.22?1:0,blush:r()<0.75?1:0};
   A.bc=A.hair;
-  A.top=A.hs==='buzz'?'buzz':A.hs==='curly'?'curly':A.hs==='dread'?'dread':A.hs==='pony'?'slick':pk(TOP_ST,5);
+  A.top=A.hs==='buzz'?'buzz':pk(TOP_ST,5);
   A.brow=[0.85+r()*0.4,0.8+r()*0.8,-0.2+r()*0.5];A.expr=pk(EXPR_ST,7);A.jaw=0;
   if(A.hair==='#b88a4a'||A.hair==='#8c5a2c')A.bc=mixHex(A.hair,'#15110e',0.5);   // 染髮的人鬍子還是深色
   const pw=p.power||55,sp=p.speed||60,isP=p.pos==='P'||!!p.pitches;
@@ -5045,7 +5045,7 @@ function drawHairTop13(A,HP,ell,limb,hx,hyv,hz){
   if(t==='bald')return;
   if(t==='buzz'){shell(-0.02,0.03,0.276,0.272,0.255,mixHex(hc,A.skin,0.22));return;}
   if(t==='mohawk'){shell(-0.02,0.03,0.276,0.272,0.255,mixHex(hc,A.skin,0.5));ell(HP(0,-0.04,0.25),[0.05,0.27,0.12],hx,hyv,hz,hc);return;}
-  if(t==='slick'){shell(-0.07,0.05,0.285,0.3,0.25);ell(HP(0,0.0,0.285),[0.07,0.2,0.02],hx,hyv,hz,hi,{lo:true});return;}
+  if(t==='slick'){shell(-0.05,0.07,0.288,0.3,0.262);return;}
   if(t==='curly'){shell(-0.05,0.09,0.315,0.31,0.29);
     for(let i=0;i<14;i++){const a=i/14*TAU,lv=i%2;tuft(Math.cos(a)*(lv?0.75:0.55),Math.sin(a)*(lv?0.75:0.55)-0.1,lv?0.55:0.85,0.075,0.075);}return;}
   shell(-0.05,0.07,0.29,0.3,0.27);
@@ -5054,7 +5054,7 @@ function drawHairTop13(A,HP,ell,limb,hx,hyv,hz){
   else if(t==='bowl')ell(HP(0,0.19,0.135),[0.245,0.1,0.065],hx,hyv,hz,hc);
   else if(t==='pomp'){const [ex,ezv]=[hx,V3.norm(V3.add(hz,V3.sc(hyv,0.45)))],ey=V3.cross(ezv,ex);ell(HP(0,0.16,0.215),[0.2,0.15,0.095],ex,ey,ezv,hc);ell(HP(0,0.24,0.19),[0.15,0.07,0.07],hx,hyv,hz,hc,{lo:true});}
   else if(t==='part'){const a=0.35,ex=V3.add(V3.sc(hx,Math.cos(a)),V3.sc(hz,Math.sin(a))),ezv=V3.sub(V3.sc(hz,Math.cos(a)),V3.sc(hx,Math.sin(a)));
-    ell(HP(-0.06,0.13,0.2),[0.21,0.15,0.08],ex,hyv,ezv,hc);ell(HP(0.07,-0.02,0.33),[0.012,0.18,0.01],hx,hyv,hz,mixHex(hc,A.skin,0.5),{lo:true});}
+    ell(HP(-0.06,0.12,0.2),[0.2,0.11,0.065],ex,hyv,ezv,hc);ell(HP(0.07,-0.02,0.33),[0.012,0.18,0.01],hx,hyv,hz,mixHex(hc,A.skin,0.5),{lo:true});}
   else if(t==='long'){[-1,1].forEach(k=>ell(HP(k*0.235,-0.11,-0.1),[0.06,0.1,0.16],hx,hyv,hz,hc));ell(HP(0.05,0.15,0.2),[0.2,0.13,0.08],hx,hyv,hz,hc);}
   else if(t==='dread')for(let i=0;i<9;i++){const a=Math.PI*(0.05+i*0.1125),x=Math.cos(a)*0.26,y=-Math.sin(a)*0.22-0.02;limb(HP(x,y,0.18),HP(x*1.25,y*1.2-0.04,-0.3),0.03,hc);}
 }
