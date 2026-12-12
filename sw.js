@@ -1,6 +1,6 @@
 // 熱血棒球：離線用的 Service Worker。第一次開啟時把整個遊戲存到裝置上，之後沒網路也能玩。
 // 遊戲更新時，把下面的版本號改掉，玩家下次連上網路就會拿到新版。
-const VER='v6-20261211';
+const VER='v1.1-20261212';
 const CORE='core-'+VER, FONTS='fonts-v1';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./apple-touch-icon.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(CORE).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()));});
